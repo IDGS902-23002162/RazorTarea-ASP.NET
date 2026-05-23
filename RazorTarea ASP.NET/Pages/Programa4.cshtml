@@ -1,0 +1,71 @@
+﻿@page
+@model RazorTarea_ASP.NET.Pages.Programa4Model
+@{
+    ViewData["Title"] = "Programa 4 ARREGLOS";
+}
+
+<div class="max-w-4xl mx-auto mt-10 bg-white p-8 border border-gray-200 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-center mb-8 text-gray-800">Análisis de Arreglo Aleatorio</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+            <div class="p-6 bg-gray-50 rounded-lg border border-gray-200 h-full flex flex-col justify-center items-center">
+                <p class="text-center text-gray-600 mb-6">Haz clic en el botón para generar un arreglo aleatorio</p>
+                <form method="post" class="w-full">
+                    <button type="submit" class="w-full text-white bg-purple-600 hover:bg-purple-700 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-lg px-5 py-3 text-center transition-colors shadow-sm">
+                        Generar Arreglo
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="flex flex-col justify-center">
+            @if (Model.Generado)
+            {
+                <div class="p-6 bg-gray-50 rounded-lg border border-gray-200 h-full flex flex-col shadow-sm">
+                    <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4 text-center">Resultados Estadísticos</h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">Arreglo Aleatorio:</span>
+                            <div class="bg-white p-2 border border-purple-200 rounded text-sm text-gray-700 break-words font-mono text-center">
+                                @string.Join(" | ", Model.Numeros)
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white p-3 border border-purple-200 rounded text-center">
+                                <span class="text-xs font-bold text-gray-500 uppercase block">Suma</span>
+                                <span class="text-lg font-bold text-purple-700">@Model.Suma</span>
+                            </div>
+                            <div class="bg-white p-3 border border-purple-200 rounded text-center">
+                                <span class="text-xs font-bold text-gray-500 uppercase block">Promedio</span>
+                                <span class="text-lg font-bold text-purple-700">@Model.Promedio.ToString("0.00")</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">Arreglo Ordenado:</span>
+                            <div class="bg-white p-2 border border-purple-200 rounded text-sm text-gray-700 break-words font-mono text-center">
+                                @string.Join(" ", Model.NumerosOrdenados)
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white p-3 border border-purple-200 rounded text-center">
+                                <span class="text-xs font-bold text-gray-500 uppercase block">Moda</span>
+                                <span class="text-lg font-bold text-purple-700">
+                                    @string.Join(" y ", Model.Moda)
+                                </span>
+                            </div>
+                            <div class="bg-white p-3 border border-purple-200 rounded text-center">
+                                <span class="text-xs font-bold text-gray-500 uppercase block">Mediana</span>
+                                <span class="text-lg font-bold text-purple-700">@Model.Mediana</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

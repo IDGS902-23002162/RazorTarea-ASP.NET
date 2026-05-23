@@ -1,0 +1,44 @@
+﻿@page
+@model RazorTarea_ASP.NET.Pages.Programa1Model
+@{
+    ViewData["Title"] = "Programa 1 IMC";
+}
+
+<div class="max-w-4xl mx-auto mt-10 bg-white p-8 border border-gray-200 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-center mb-8 text-gray-800">Calculadora de IMC</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <div>
+            <form method="post" class="space-y-5">
+                <div>
+                    <label for="Peso" class="block mb-2 text-sm font-medium text-gray-900">Peso (kg):</label>
+                    <input type="number" step="0.01" id="Peso" asp-for="Peso" required class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Ej. 70.5">
+                </div>
+                <div>
+                    <label for="Altura" class="block mb-2 text-sm font-medium text-gray-900">Altura (metros):</label>
+                    <input type="number" step="0.01" id="Altura" asp-for="Altura" required class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Ej. 1.75">
+                </div>
+                <button type="submit" class="w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mt-4">
+                    Calcular IMC
+                </button>
+            </form>
+        </div>
+
+        <div class="flex flex-col justify-center">
+            @if (Model.IMC.HasValue)
+            {
+                <div class="p-6 bg-gray-50 rounded-lg border border-gray-200 text-center h-full flex flex-col justify-center shadow-sm">
+                    <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Resultados</h3>
+                    <p class="text-gray-700 mb-2 text-lg"><strong>Tu IMC:</strong> @Model.IMC.Value.ToString("0.00")</p>
+                    <p class="text-gray-700 mb-4 text-lg"><strong>Clasificación:</strong> <span class="text-blue-700 font-medium">@Model.Clasificacion</span></p>
+
+                    <div class="mt-2 flex-grow flex items-center justify-center">
+                        <img src="@Model.RutaImagen" alt="Recomendación: @Model.Clasificacion" class="max-w-full max-h-56 h-auto rounded shadow-sm border border-gray-200 object-contain">
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

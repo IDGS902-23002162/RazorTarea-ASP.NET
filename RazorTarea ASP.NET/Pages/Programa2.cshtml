@@ -1,0 +1,54 @@
+﻿@page
+@model RazorTarea_ASP.NET.Pages.Programa2Model
+@{
+    ViewData["Title"] = "Programa 2 CIFRADO";
+}
+
+<div class="max-w-4xl mx-auto mt-10 bg-white p-8 border border-gray-200 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-center mb-8 text-gray-800">Cifrado</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <div>
+            <form method="post" class="space-y-5">
+                <div>
+                    <label for="Mensaje" class="block mb-2 text-sm font-medium text-gray-900">Mensaje:</label>
+                    <textarea id="Mensaje" asp-for="Mensaje" rows="3" required class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 resize-none" placeholder="Escribe el texto aquí..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="N" class="block mb-2 text-sm font-medium text-gray-900">N:</label>
+                        <input type="number" min="1" id="N" asp-for="N" required class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Ej. 3">
+                    </div>
+                    <div>
+                            <select id="Accion" asp-for="Accion" required class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                            <option value="Codificar">Codificar</option>
+                            <option value="Decodificar">Decodificar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-indigo-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center mt-4 transition-colors">
+                    Procesar Mensaje
+                </button>
+            </form>
+        </div>
+
+        <div class="flex flex-col justify-center">
+            @if (!string.IsNullOrEmpty(Model.Resultado))
+            {
+               
+
+                    <div class="mt-2 flex-grow flex flex-col justify-center">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Resultado:</span>
+                        <div class="p-4 bg-white border border-indigo-200 rounded text-lg font-mono text-indigo-900 break-words shadow-inner">
+                            @Model.Resultado
+                        </div>
+                    </div>
+   
+            }
+        </div>
+
+    </div>
+</div>
